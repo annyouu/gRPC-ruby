@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package chat;
+
+option go_package = "chatpb/chat";
+
+service ChatService {
+    rpc ChatStream (stream ChatMessage) returns (stream ChatMessage);
+}
+
+message ChatMessage {
+    string user_id = 1;
+    string message = 2;
+}
